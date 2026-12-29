@@ -1,0 +1,554 @@
+
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radio Musik Station • @radio.musik.station</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            walnut: {
+              950: '#120c08',
+              900: '#1c140e',
+              800: '#241911',
+              700: '#332419',
+              600: '#4a3525',
+            },
+            brass: {
+              300: '#f0cf89',
+              400: '#e5be73',
+              500: '#d4a34a',
+              600: '#b3832f',
+              700: '#8a621f',
+            },
+            cream: '#f5ead6',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #120c08;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 163, 74, 0.12), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 8px);
+      color: #f5ead6;
+    }
+    .walnut-panel {
+      background: linear-gradient(160deg, #241911 0%, #1c140e 100%);
+      border: 1px solid rgba(212, 163, 74, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(229, 190, 115, 0.15);
+    }
+    .brass-btn {
+      background: linear-gradient(180deg, #e5be73 0%, #d4a34a 55%, #b3832f 100%);
+      color: #1c140e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .brass-btn:hover {
+      filter: brightness(1.08);
+    }
+    .brass-btn:active {
+      transform: translateY(1px);
+    }
+    .fader-track {
+      position: relative;
+      height: 12px;
+      border-radius: 9999px;
+      background: #120c08;
+      border: 1px solid rgba(212, 163, 74, 0.4);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+      touch-action: none;
+      cursor: pointer;
+    }
+    .fader-knob {
+      position: absolute;
+      top: 50%;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 35% 30%, #f5ead6 0%, #e5be73 30%, #b3832f 85%, #6e4e16 100%);
+      border: 2px solid #f5ead6;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7), 0 0 12px rgba(212, 163, 74, 0.35);
+      cursor: grab;
+      transition: left 0.15s ease-out;
+    }
+    .fader-knob:active {
+      cursor: grabbing;
+      transition: none;
+    }
+    .dial-glow {
+      text-shadow: 0 0 14px rgba(229, 190, 115, 0.55);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen px-4 py-6 sm:py-10">
+  <div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- HEADER -->
+    <header class="walnut-panel rounded-2xl p-5 sm:p-7 text-center relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+        <span class="font-mono text-xs tracking-wider px-3 py-1 rounded-full bg-walnut-950 border border-brass-500/40 text-brass-300">@radio.musik.station</span>
+        <span class="font-mono text-xs tracking-wider px-3 py-1 rounded-full bg-amber-950/80 border border-brass-500/50 text-brass-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-brass-400 animate-pulse"></span>
+          PLAYLIST MODE • OFF AIR
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-widest text-brass-300 dial-glow">
+        RADIO MUSIK STATION
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-cream/80 max-w-xl mx-auto">
+        Nongkrong santai, putar playlist kurasi, dan request lagu favoritmu bareng komunitas.
+      </p>
+
+      <!-- Social Media Row (Header) -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://www.tiktok.com/@radio.musik.station" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-walnut-950 border border-brass-500/40 text-cream/90 hover:border-brass-300 hover:text-brass-300 transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          TikTok
+        </a>
+        <a href="https://www.instagram.com/radio.musik.station" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-walnut-950 border border-brass-500/40 text-cream/90 hover:border-brass-300 hover:text-brass-300 transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="https://youtube.com/@radio.musik.station?si=DkVwkv3THcrVtkYB" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-walnut-950 border border-brass-500/40 text-cream/90 hover:border-brass-300 hover:text-brass-300 transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+        <a href="https://www.facebook.com/share/1AVvu1yCDg/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-walnut-950 border border-brass-500/40 text-cream/90 hover:border-brass-300 hover:text-brass-300 transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </header>
+
+    <!-- ANALOG RADIO TUNER DECK -->
+    <section class="walnut-panel rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-brass-500/25 pb-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Analog Receiver</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-cream">TUNE • FM STEREO</h2>
+        </div>
+        <span id="channelCounter" class="font-mono text-xs px-3 py-1 rounded bg-walnut-950 border border-brass-500/40 text-brass-300">
+          CH 1 / 6
+        </span>
+      </div>
+
+      <!-- Dial Display -->
+      <div class="bg-walnut-950 border border-brass-500/40 rounded-xl p-4 sm:p-5 text-center shadow-inner">
+        <div class="flex items-baseline justify-center gap-2">
+          <span id="stationFreq" class="font-mono text-4xl sm:text-5xl font-bold text-brass-300 dial-glow">87.6</span>
+          <span class="font-mono text-sm text-brass-500">MHz</span>
+        </div>
+        <p id="stationName" class="mt-1 font-display text-lg sm:text-xl font-bold text-cream tracking-wide">
+          Hard Rock FM Jakarta
+        </p>
+        <p id="stationTag" class="mt-0.5 text-xs font-mono text-cream/60">
+          Popup Mini Player Mode • Anti-Block
+        </p>
+      </div>
+
+      <!-- Draggable Fader -->
+      <div class="space-y-2 px-1">
+        <div class="flex justify-between font-mono text-[10px] text-brass-400/80 px-1">
+          <span>87.6</span><span>88.0</span><span>98.7</span><span>101.0</span><span>102.2</span><span>105.9</span>
+        </div>
+        <div id="faderTrack" class="fader-track">
+          <div id="faderKnob" class="fader-knob" style="left: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Prev / Action / Next -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button id="prevBtn" class="py-2.5 px-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-walnut-950 border border-brass-500/40 text-brass-300 hover:bg-walnut-700 transition">
+          ◀ PREV
+        </button>
+        <button id="tuneActionBtn" class="brass-btn py-2.5 px-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition">
+          Buka Mini Player ↗
+        </button>
+        <button id="nextBtn" class="py-2.5 px-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-walnut-950 border border-brass-500/40 text-brass-300 hover:bg-walnut-700 transition">
+          NEXT ▶
+        </button>
+      </div>
+
+      <!-- Quick-Tune Pills -->
+      <div id="quickPills" class="flex flex-wrap gap-2 justify-center pt-1"></div>
+
+      <!-- Smart Hybrid Player Slot -->
+      <div id="playerContainer" class="hidden pt-2"></div>
+    </section>
+
+    <!-- SPOTIFY CURATED DECK -->
+    <section class="walnut-panel rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-brass-500/25 pb-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-brass-400">DECK A • STEREO</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-cream">Pemutar Kaset & Playlist</h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300">
+          Campuran / Mix
+        </span>
+      </div>
+
+      <div class="bg-walnut-950/80 border border-brass-500/30 rounded-xl p-2">
+        <iframe
+          id="spotifyFrame"
+          style="border-radius:12px"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Spotify Playlist Radio Musik Station">
+        </iframe>
+      </div>
+
+      <div class="text-center space-y-2 pt-1">
+        <a id="spotifyFullBtn" href="https://open.spotify.com/playlist/073vuilLVnpLa7w21ZEeYO" target="_blank" rel="noopener noreferrer"
+           class="brass-btn inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl font-mono text-sm font-bold transition">
+          Login & Dengar Full di Spotify ↗
+        </a>
+        <p class="text-xs text-cream/65">
+          Pratinjau 30 detik untuk pengunjung tanpa login. Klik tombol di atas untuk login Spotify & dengar full bareng komunitas.
+        </p>
+      </div>
+    </section>
+
+    <!-- REQUEST KONTEN & DONASI -->
+    <section class="walnut-panel rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="border-b border-brass-500/25 pb-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Interaksi Komunitas</span>
+        <h2 class="font-display text-lg sm:text-xl font-bold text-cream">Request Lagu & Konten</h2>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-walnut-950 border border-brass-500/30">
+        <button id="tabFree" class="py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition bg-brass-500 text-walnut-950">
+          Request Gratis
+        </button>
+        <button id="tabSaweria" class="py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition text-cream/75 hover:text-brass-300">
+          Via Saweria (Prioritas)
+        </button>
+      </div>
+
+      <!-- Free Discord Form -->
+      <div id="panelFree" class="space-y-4">
+        <form id="discordForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-mono text-brass-300 mb-1">Username TikTok / Instagram</label>
+            <input id="reqUser" type="text" required placeholder="Contoh: @username_kamu"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-950 border border-brass-500/35 text-sm text-cream placeholder-cream/40 focus:outline-none focus:border-brass-300" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-brass-300 mb-1">Kategori Request</label>
+            <select id="reqCategory"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-950 border border-brass-500/35 text-sm text-cream focus:outline-none focus:border-brass-300">
+              <option value="Request Lagu Live">Request Lagu Live</option>
+              <option value="Request Konten Cerita Musik">Request Konten Cerita Musik</option>
+              <option value="Salam / Pesan Komunitas">Salam / Pesan Komunitas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-brass-300 mb-1">Judul Lagu / Pesan</label>
+            <textarea id="reqMessage" rows="3" required placeholder="Tulis judul lagu, nama band, atau ide konten..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-950 border border-brass-500/35 text-sm text-cream placeholder-cream/40 focus:outline-none focus:border-brass-300"></textarea>
+          </div>
+          <button id="submitReqBtn" type="submit"
+                  class="brass-btn w-full py-3 rounded-xl font-mono text-sm font-bold transition">
+            Kirim Request Gratis ke Discord
+          </button>
+        </form>
+        <div id="reqFeedback" class="hidden text-center text-xs font-mono p-3 rounded-xl border"></div>
+      </div>
+
+      <!-- Saweria Tab -->
+      <div id="panelSaweria" class="hidden text-center space-y-4 py-4">
+        <p class="text-sm text-cream/85 max-w-md mx-auto">
+          Mau lagu kamu langsung masuk antrean prioritas saat live <strong>@radio.musik.station</strong> atau mendukung channel ini terus berkarya?
+        </p>
+        <a href="https://saweria.co/Radiomusik" target="_blank" rel="noopener noreferrer"
+           class="brass-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-sm font-bold transition">
+          Dukung & Request Prioritas via Saweria ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="walnut-panel rounded-2xl p-5 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://www.tiktok.com/@radio.musik.station" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cream/75 hover:text-brass-300 transition">TikTok</a>
+        <span class="text-brass-500/40">•</span>
+        <a href="https://www.instagram.com/radio.musik.station" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cream/75 hover:text-brass-300 transition">Instagram</a>
+        <span class="text-brass-500/40">•</span>
+        <a href="https://youtube.com/@radio.musik.station?si=DkVwkv3THcrVtkYB" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cream/75 hover:text-brass-300 transition">YouTube</a>
+        <span class="text-brass-500/40">•</span>
+        <a href="https://www.facebook.com/share/1AVvu1yCDg/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cream/75 hover:text-brass-300 transition">Facebook</a>
+        <span class="text-brass-500/40">•</span>
+        <a href="https://saweria.co/Radiomusik" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brass-400 hover:text-brass-300 transition">Saweria</a>
+      </div>
+      <p class="text-[11px] font-mono text-cream/50">
+        © 2026 Radio Musik Station (@radio.musik.station) • All Rights Reserved
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic Spotify Embed Loader
+      const spotifyId = '073vuilLVnpLa7w21ZEeYO';
+      const spotifyFrame = document.getElementById('spotifyFrame');
+      if (spotifyFrame) {
+        spotifyFrame.src = 'https://open.spotify.com/embed/playlist/' + spotifyId + '?utm_source=generator&theme=0';
+      }
+
+      // Radio Stations sorted by frequency
+      const RADIO_STATIONS = [
+        { freq: '87.6', name: 'Hard Rock FM Jakarta', url: 'https://www.radioindonesia.org/hard-rock-fm-876-jakarta', allowEmbed: false },
+        { freq: '88.0', name: 'Mustang FM Jakarta', url: 'https://mustang88fm.com/streaming', allowEmbed: false },
+        { freq: '98.7', name: 'Gen FM Jakarta', url: 'https://open.noice.id/catalog/f7c42e96-4ce6-4788-b81b-ffc9c43e3529', allowEmbed: true },
+        { freq: '101.0', name: 'Jak FM Jakarta', url: 'https://jak101fm.com/streaming/', allowEmbed: false },
+        { freq: '102.2', name: 'Prambors FM Jakarta', url: 'https://prambors.live/', allowEmbed: true },
+        { freq: '105.9', name: 'Ardan Radio Bandung', url: 'https://radioonline.co.id/#ardan', allowEmbed: false },
+      ];
+
+      let currentIndex = 0;
+      const stationFreq = document.getElementById('stationFreq');
+      const stationName = document.getElementById('stationName');
+      const stationTag = document.getElementById('stationTag');
+      const channelCounter = document.getElementById('channelCounter');
+      const tuneActionBtn = document.getElementById('tuneActionBtn');
+      const faderTrack = document.getElementById('faderTrack');
+      const faderKnob = document.getElementById('faderKnob');
+      const quickPills = document.getElementById('quickPills');
+      const playerContainer = document.getElementById('playerContainer');
+
+      // Brief retro static crackle using Web Audio API
+      function playStaticBurst() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const bufferSize = ctx.sampleRate * 0.08;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.08;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
+          noise.connect(filter);
+          filter.connect(ctx.destination);
+          noise.start();
+          noise.onended = () => ctx.close();
+        } catch (e) {}
+      }
+
+      // Render quick-tune pills
+      RADIO_STATIONS.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'px-2.5 py-1 rounded-full font-mono text-[11px] border transition';
+        btn.textContent = st.freq + ' ' + st.name.split(' ')[0];
+        btn.addEventListener('click', () => setStation(idx, true));
+        quickPills.appendChild(btn);
+      });
+
+      function updateUI() {
+        const st = RADIO_STATIONS[currentIndex];
+        stationFreq.textContent = st.freq;
+        stationName.textContent = st.name;
+        channelCounter.textContent = `CH ${currentIndex + 1} / ${RADIO_STATIONS.length}`;
+        const pct = (currentIndex / (RADIO_STATIONS.length - 1)) * 100;
+        faderKnob.style.left = pct + '%';
+
+        if (st.allowEmbed) {
+          stationTag.textContent = 'Direct Embed Ready • Putar di Dalam Halaman';
+          tuneActionBtn.textContent = 'Putar di Sini';
+        } else {
+          stationTag.textContent = 'Popup Mini Player Mode • Anti-Block';
+          tuneActionBtn.textContent = 'Buka Mini Player ↗';
+        }
+
+        Array.from(quickPills.children).forEach((el, idx) => {
+          if (idx === currentIndex) {
+            el.className = 'px-2.5 py-1 rounded-full font-mono text-[11px] border transition bg-brass-500 text-walnut-950 border-brass-300 font-bold';
+          } else {
+            el.className = 'px-2.5 py-1 rounded-full font-mono text-[11px] border transition bg-walnut-950 text-cream/75 border-brass-500/30 hover:border-brass-300';
+          }
+        });
+      }
+
+      function setStation(idx, playSound = false) {
+        currentIndex = Math.max(0, Math.min(RADIO_STATIONS.length - 1, idx));
+        if (playSound) playStaticBurst();
+        playerContainer.classList.add('hidden');
+        playerContainer.innerHTML = '';
+        updateUI();
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        setStation((currentIndex - 1 + RADIO_STATIONS.length) % RADIO_STATIONS.length, true);
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        setStation((currentIndex + 1) % RADIO_STATIONS.length, true);
+      });
+
+      tuneActionBtn.addEventListener('click', () => {
+        const st = RADIO_STATIONS[currentIndex];
+        playerContainer.classList.remove('hidden');
+
+        if (st.allowEmbed) {
+          playerContainer.innerHTML = `
+            <div class="bg-walnut-950 border border-brass-500/40 rounded-xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-brass-300">LIVE: ${st.freq} ${st.name}</span>
+                <button id="closePlayerBtn" class="text-xs font-mono px-2.5 py-1 rounded bg-walnut-800 border border-brass-500/30 text-cream hover:text-brass-300">Tutup Player ✕</button>
+              </div>
+              <iframe src="${st.url}" class="w-full h-64 rounded-lg border border-brass-500/25 bg-black" allow="autoplay; encrypted-media"></iframe>
+              <div class="text-center">
+                <a href="${st.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-brass-400 underline">Suara nggak muncul? Buka di Tab Baru ↗</a>
+              </div>
+            </div>
+          `;
+          document.getElementById('closePlayerBtn').addEventListener('click', () => {
+            playerContainer.classList.add('hidden');
+            playerContainer.innerHTML = '';
+          });
+        } else {
+          window.open(st.url, 'rmsMiniRadio', 'width=420,height=640,scrollbars=yes,resizable=yes');
+          playerContainer.innerHTML = `
+            <div class="bg-walnut-950 border border-brass-500/40 rounded-xl p-4 text-center space-y-2">
+              <p class="font-mono text-xs text-brass-300 font-bold">Mini Player Dibuka untuk ${st.freq} ${st.name}</p>
+              <p class="text-xs text-cream/75">Stasiun ini membatasi pemutaran di dalam frame, sehingga dibuka lewat jendela mini browser terpisah agar bebas error.</p>
+              <div class="flex items-center justify-center gap-2 pt-1">
+                <a href="${st.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-walnut-800 border border-brass-500/40 text-brass-300">Buka Ulang ↗</a>
+                <button id="closePlayerBtn" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-cream/20 text-cream/70">Tutup</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('closePlayerBtn').addEventListener('click', () => {
+            playerContainer.classList.add('hidden');
+            playerContainer.innerHTML = '';
+          });
+        }
+      });
+
+      // Draggable Fader Logic
+      let isDragging = false;
+      function updateFromPointer(clientX) {
+        const rect = faderTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const newIdx = Math.round(ratio * (RADIO_STATIONS.length - 1));
+        if (newIdx !== currentIndex) setStation(newIdx, true);
+      }
+      faderTrack.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        faderTrack.setPointerCapture(e.pointerId);
+        updateFromPointer(e.clientX);
+      });
+      faderTrack.addEventListener('pointermove', (e) => {
+        if (isDragging) updateFromPointer(e.clientX);
+      });
+      faderTrack.addEventListener('pointerup', () => { isDragging = false; });
+
+      updateUI();
+
+      // Tabs: Request Gratis vs Saweria
+      const tabFree = document.getElementById('tabFree');
+      const tabSaweria = document.getElementById('tabSaweria');
+      const panelFree = document.getElementById('panelFree');
+      const panelSaweria = document.getElementById('panelSaweria');
+
+      tabFree.addEventListener('click', () => {
+        tabFree.className = 'py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition bg-brass-500 text-walnut-950';
+        tabSaweria.className = 'py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition text-cream/75 hover:text-brass-300';
+        panelFree.classList.remove('hidden');
+        panelSaweria.classList.add('hidden');
+      });
+
+      tabSaweria.addEventListener('click', () => {
+        tabSaweria.className = 'py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition bg-brass-500 text-walnut-950';
+        tabFree.className = 'py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition text-cream/75 hover:text-brass-300';
+        panelSaweria.classList.remove('hidden');
+        panelFree.classList.add('hidden');
+      });
+
+      // Discord Webhook Submission
+      const discordForm = document.getElementById('discordForm');
+      const reqFeedback = document.getElementById('reqFeedback');
+      const submitReqBtn = document.getElementById('submitReqBtn');
+
+      discordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = document.getElementById('reqUser').value.trim();
+        const category = document.getElementById('reqCategory').value;
+        const message = document.getElementById('reqMessage').value.trim();
+        if (!user || !message) return;
+
+        submitReqBtn.disabled = true;
+        submitReqBtn.textContent = 'Mengirim...';
+        reqFeedback.classList.add('hidden');
+
+        const whId = '1587318549116883096';
+        const whToken = 'RJcN_VKweZgJunSDLZ-XYVqi-HfjdlRaukOZVEEBinOoiJXtjHsns6SvZ-4V9Wqoap-G';
+        const endpoint = 'https://discord.com/api/webhooks/' + whId + '/' + whToken;
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              embeds: [{
+                title: '🎵 ' + category,
+                color: 13935434,
+                fields: [
+                  { name: 'Dari', value: user, inline: true },
+                  { name: 'Pesan / Request', value: message, inline: false }
+                ],
+                footer: { text: 'Radio Musik Station • Web Request' },
+                timestamp: new Date().toISOString()
+              }]
+            })
+          });
+
+          if (res.ok) {
+            reqFeedback.className = 'text-center text-xs font-mono p-3 rounded-xl border bg-emerald-950/70 border-emerald-500/40 text-emerald-300';
+            reqFeedback.textContent = '✅ Request berhasil dikirim ke Discord @radio.musik.station!';
+            discordForm.reset();
+          } else {
+            throw new Error('Gagal');
+          }
+        } catch (err) {
+          reqFeedback.className = 'text-center text-xs font-mono p-3 rounded-xl border bg-red-950/70 border-red-500/40 text-red-300';
+          reqFeedback.textContent = '⚠️ Gagal mengirim. Coba lagi beberapa saat.';
+        } finally {
+          reqFeedback.classList.remove('hidden');
+          submitReqBtn.disabled = false;
+          submitReqBtn.textContent = 'Kirim Request Gratis ke Discord';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
